@@ -224,8 +224,8 @@ body.home { background: var(--cream); }
 .bhead .intro { margin: 0; }
 .bk { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(28px, 5vw, 72px); align-items: center; padding: 44px 0; border-top: 2px solid var(--navy); }
 .bk:nth-of-type(even) .art { order: 2; }
-.art { position: relative; display: block; aspect-ratio: 1 / 1; border-radius: 6px; overflow: hidden; text-decoration: none; isolation: isolate; box-shadow: 0 30px 60px -30px rgba(6,40,52,.5); transition: transform .5s cubic-bezier(.2,.7,.2,1), box-shadow .5s; }
-.art:hover { transform: translateY(-6px); box-shadow: 0 40px 70px -30px rgba(6,40,52,.6); }
+.art { position: relative; display: block; aspect-ratio: 1 / 1; border-radius: 6px; overflow: hidden; text-decoration: none; isolation: isolate; box-shadow: 0 14px 34px -22px rgba(6,40,52,.33); transition: transform .5s cubic-bezier(.2,.7,.2,1), box-shadow .5s; }
+.art:hover { transform: translateY(-6px); box-shadow: 0 22px 46px -26px rgba(6,40,52,.42); }
 .art svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
 .art .t { position: absolute; left: 7%; right: 7%; bottom: 7%; font-family: var(--head); font-weight: 700; font-size: clamp(34px, 5.4vw, 64px); line-height: .98; letter-spacing: -.02em; }
 .art .t small { display: block; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: .34em; letter-spacing: 0; margin-bottom: 8px; opacity: .85; }
@@ -306,3 +306,13 @@ body.home { background: var(--cream); }
 #story blockquote cite { color: var(--lemon); }
 
 .honor { margin-top: 20px; max-width: 36em; font-size: 16px; color: var(--soft); border-left: 3px solid var(--lemon); padding-left: 14px; }
+
+/* --- pre-release price presentation (retailer-style: list price, sale price, savings) --- */
+.pricetag { display: inline-flex; align-items: baseline; flex-wrap: wrap; gap: 10px; margin: 24px 0 0; font-family: var(--head); }
+.pricetag .was { color: var(--soft); text-decoration: line-through; font-size: 17px; font-weight: 600; }
+.pricetag .now { font-size: 30px; font-weight: 700; color: var(--ink); letter-spacing: -.01em; line-height: 1; }
+.pricetag .off { align-self: center; font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; background: var(--red); color: #fff; padding: 4px 10px; border-radius: 999px; }
+.freefinal { margin: 10px 0 0; font-size: 15px; color: var(--soft); max-width: 40em; }
+.freefinal b { color: var(--ink); }
+.bk.now .pricetag { margin-top: 16px; }
+.bk.now .pricetag .now { font-size: 26px; }
