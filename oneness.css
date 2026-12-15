@@ -395,3 +395,32 @@ section.paper .card{background:var(--lemon-soft);border-color:#E5DCC4}
 .bk .book{transform:none;filter:none;max-width:110px;align-self:start}
 .bk .book::before,.bk .book::after{display:none}
 .bk .book img{box-shadow:0 8px 20px rgba(0,0,0,.22);border-radius:4px}
+
+/* --- final sales close: a bright, hopeful dawn scene (light scheme) --- */
+.buyclose{position:relative;isolation:isolate;overflow:hidden;color:#1D2A38;padding-block:84px 96px;
+  background:#EDE7DA url(assets/oneness-close-bg.jpg) center/cover no-repeat}
+.buyclose::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(94deg,rgba(252,247,236,0) 50%,rgba(252,247,236,.34) 82%,rgba(252,247,236,.52) 100%)}
+.buyclose .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,350px) 1fr;gap:58px;align-items:center}
+.bc-cover{position:relative}
+.bc-cover img{position:relative;z-index:1;width:100%;height:auto;display:block;border-radius:3px 8px 8px 3px;
+  box-shadow:0 30px 60px -20px rgba(24,40,60,.5),0 4px 14px rgba(24,40,60,.22)}
+.bc-cover::after{content:"";position:absolute;z-index:2;inset:0;border-radius:3px 8px 8px 3px;pointer-events:none;
+  background:linear-gradient(126deg,rgba(255,240,208,.34) 0%,rgba(255,240,208,.06) 26%,rgba(0,0,0,0) 48%,rgba(20,30,46,.12) 100%)}
+.bc-eyebrow{font:600 14px/1 var(--display);letter-spacing:.14em;text-transform:uppercase;color:#9A7620;margin:0 0 12px}
+.buyclose h2{color:#15222F;font-size:clamp(30px,3.8vw,46px);line-height:1.05;margin:0}
+.bc-lead{font-size:19px;color:#3A4858;max-width:40em;margin:14px 0 0}
+.bc-specs{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-wrap:wrap;gap:8px 22px}
+.bc-specs li{position:relative;padding-left:24px;font-size:15px;color:#3A4858;font-weight:500}
+.bc-specs li::before{content:"\2713";position:absolute;left:0;top:0;color:#B0862A;font-weight:700}
+.buyclose .pricetag{margin-top:26px}
+.buyclose .pricetag .was{opacity:.55}
+.buyclose .pricetag .now{font-size:clamp(34px,4.4vw,44px);color:#15222F}
+.buyclose .pricetag .off{background:linear-gradient(180deg,#E7BF6E,#CC9C3E);color:#241905}
+.buyclose .freefinal{color:#3A4858;opacity:1}
+.buyclose .freefinal b{color:#15222F}
+.bc-cta{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-top:26px}
+.buyclose .btn.big{background:#14222F;border-color:#14222F;color:#F6F1E6;font-size:18px;padding:18px 38px;box-shadow:0 16px 34px -14px rgba(20,34,47,.6)}
+.buyclose .btn.big:hover{background:#0C1824;border-color:#0C1824}
+.bc-guarantee{font-size:13px;color:#5E6B78;letter-spacing:.02em}
+@media(max-width:820px){.buyclose{padding-block:54px 76px}.buyclose .wrap{grid-template-columns:1fr;gap:30px}.bc-cover{max-width:240px}}
