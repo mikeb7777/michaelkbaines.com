@@ -95,8 +95,7 @@ section.alt { background: var(--sheet); }
 .vcard { background: var(--sheet); border: 1px solid var(--rule); border-radius: 16px; padding: 22px; }
 .vcard .claim { font-family: var(--head); font-weight: 600; font-size: 21px; line-height: 1.15; margin: 8px 0 6px; }
 .vcard p { color: var(--slate); font-size: 16px; }
-.verdict { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: var(--vc, var(--v-none)); }
-.verdict::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--vc); }
+.verdict { display: inline-flex; align-items: center; font-size: 12px; font-weight: 700; letter-spacing: .055em; text-transform: uppercase; color: #fff; background: var(--vc, var(--v-none)); padding: 5px 12px; border-radius: 999px; }
 .v-strong { --vc: var(--v-strong); } .v-holds { --vc: var(--v-holds); } .v-test { --vc: var(--v-test); } .v-none { --vc: var(--v-none); } .v-push { --vc: var(--v-push); }
 
 /* about */
@@ -140,15 +139,17 @@ section.alt .parts li { background: #fff; }
 /* claims page */
 .holds-hero { padding: 56px 0 64px; }
 .holds-hero h1 { margin-bottom: 18px; }
+.holds-hero .eyebrow { color: var(--teal); font-weight: 700; letter-spacing: .09em; text-transform: uppercase; font-size: 13px; }
 .tell { margin-top: 24px; max-width: 46em; background: var(--sheet); border: 1px solid var(--rule); border-left: 4px solid var(--leaf); border-radius: 14px; padding: 16px 20px; }
 .tell strong { font-family: var(--head); font-size: 19px; font-weight: 600; }
 .scale { display: flex; gap: 8px; margin: 28px 0 10px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
 .scale::-webkit-scrollbar { display: none; }
 .chip { flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 8px 14px; border-radius: 999px; border: 1.5px solid var(--rule); background: var(--sheet); color: var(--ink); font: inherit; font-weight: 600; font-size: 15px; cursor: pointer; }
 .chip .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--vc, var(--ink)); }
-.chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.chip[aria-pressed="true"] { background: var(--vc, var(--ink)); border-color: var(--vc, var(--ink)); color: #fff; }
+.chip[aria-pressed="true"] .dot { background: #fff; }
 .claims { display: grid; gap: 12px; margin-top: 16px; }
-.claimrow { background: var(--sheet); border: 1px solid var(--rule); border-left: 4px solid var(--vc); border-radius: 14px; }
+.claimrow { background: #fff; border: 1px solid var(--rule); border-left: 6px solid var(--vc); border-radius: 14px; box-shadow: 0 6px 18px rgba(14,40,52,.07); }
 .claimrow > button { width: 100%; display: grid; grid-template-columns: 1fr auto; gap: 14px; align-items: center; padding: 18px 20px; background: none; border: 0; text-align: left; font: inherit; color: var(--ink); cursor: pointer; }
 .claimrow .ct { font-family: var(--head); font-weight: 600; font-size: 21px; line-height: 1.15; }
 .claimrow .cs { color: var(--slate); font-size: 16px; margin-top: 4px; }
