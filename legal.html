@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:ital,wght@0,400;0,600;0,700;1,400&family=Lora:ital,wght@0,500;1,400;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261216c">
+<link rel="stylesheet" href="style.css?v=20261216d">
 <style>
 .legal h2 { font-size: 28px; margin: 46px 0 6px; }
 .legal h2:first-of-type { margin-top: 24px; }
@@ -28,25 +28,26 @@
 .legal .lead { margin-bottom: 22px; }
 .legal ul { max-width: 72ch; margin: 0 0 14px; padding-left: 20px; }
 .legal li { margin-bottom: 7px; }
-.legal .updated { font-size: 14px; color: var(--muted, #6b6150); margin: 2px 0 10px; }
+.legal .updated { font-size: 14px; color: #3a4654; margin: 2px 0 10px; }
 .legal .tocrow { display: flex; flex-wrap: wrap; gap: 8px 10px; margin: 18px 0 8px; }
 .legal .tocrow a { font-size: 14px; }
 .legal .rule { border: 0; border-top: 1px solid rgba(0,0,0,.12); margin: 54px 0; }
-.legal .note { background: rgba(0,0,0,.035); border-radius: 12px; padding: 16px 18px; margin: 0 0 16px; max-width: 72ch; }
+.legal .note { background: rgba(14,35,56,.07); color: var(--ink); border-left: 3px solid #0E2338; border-radius: 0 12px 12px 0; padding: 16px 18px; margin: 0 0 16px; max-width: 72ch; }
+.legal .note strong { color: #0E2338; }
 .leghero { background: linear-gradient(160deg,#13263a,#0a1826); color: #fff; position: relative; overflow: hidden; }
 .leghero .wrap { display: grid; grid-template-columns: 1.4fr .6fr; gap: 30px; align-items: center; padding-block: 52px 56px; }
-.leghero .eyebrow { color: var(--lemon); }
+.leghero .eyebrow { color: #C9B88E; }
 .leghero h1 { font-size: clamp(34px,5vw,52px); margin: 6px 0 16px; color: #fff; }
 .leghero .lh-lead { color: rgba(255,255,255,.82); max-width: 46em; font-size: clamp(16px,2vw,18px); line-height: 1.6; }
-.leghero .lh-lead a { color: var(--lemon); }
+.leghero .lh-lead a { color: #C9B88E; }
 .leghero .lh-art { justify-self: center; }
 .leghero svg { width: 210px; height: 210px; display: block; }
 .lh-ring { transform-origin: 100px 100px; animation: lhpulse 6s ease-in-out infinite; }
 .lh-ring.r2 { animation-delay: -2s; }
 .lh-ring.r3 { animation-delay: -4s; }
 @keyframes lhpulse { 0%,100% { opacity: .22; transform: scale(.88); } 50% { opacity: .68; transform: scale(1.06); } }
-.totop { position: fixed; right: max(18px,env(safe-area-inset-right,0px)); bottom: calc(18px + env(safe-area-inset-bottom,0px)); z-index: 40; width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(201,184,142,.5); background: var(--leaf); color: #fff; font-size: 22px; line-height: 1; cursor: pointer; box-shadow: 0 8px 22px rgba(0,0,0,.3); transition: transform .2s, background .2s; }
-.totop:hover { background: var(--leaf-2); transform: translateY(-2px); }
+.totop { position: fixed; right: max(18px,env(safe-area-inset-right,0px)); bottom: calc(18px + env(safe-area-inset-bottom,0px)); z-index: 40; width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(201,184,142,.5); background: #0E2338; color: #fff; font-size: 22px; line-height: 1; cursor: pointer; box-shadow: 0 8px 22px rgba(0,0,0,.3); transition: transform .2s, background .2s; }
+.totop:hover { background: #081828; transform: translateY(-2px); }
 .totop[hidden] { display: none; }
 @media (prefers-reduced-motion: reduce) { .lh-ring { animation: none; opacity: .5; } }
 @media (max-width: 760px) { .leghero .wrap { grid-template-columns: 1fr; } .leghero .lh-art { display: none; } }

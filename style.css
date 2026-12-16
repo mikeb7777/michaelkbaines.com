@@ -46,12 +46,12 @@ p { text-wrap: pretty; }
 .nav::-webkit-scrollbar { display: none; }
 .nav a { font-weight: 600; font-size: 15px; color: var(--ink); text-decoration: none; padding: 10px; border-radius: 8px; white-space: nowrap; }
 .nav a:hover, .nav a[aria-current] { color: var(--leaf); }
-.nav a.btn-sm { background: var(--leaf); color: #fff; padding: 9px 14px; }
-.nav a.btn-sm:hover { background: var(--leaf-2); color: #fff; }
+.nav a.btn-sm { background: #0E2338; color: #fff; padding: 9px 14px; }
+.nav a.btn-sm:hover { background: #081828; color: #fff; }
 
 /* buttons */
-.btn { display: inline-flex; align-items: center; justify-content: center; text-align: center; min-height: 48px; padding: 12px 22px; border-radius: 999px; border: 1.5px solid var(--leaf); background: var(--leaf); color: #fff; font-family: var(--body); font-weight: 600; font-size: 16px; text-decoration: none; cursor: pointer; }
-.btn:hover { background: var(--leaf-2); border-color: var(--leaf-2); color: #fff; }
+.btn { display: inline-flex; align-items: center; justify-content: center; text-align: center; min-height: 48px; padding: 12px 22px; border-radius: 999px; border: 1.5px solid #0E2338; background: #0E2338; color: #fff; font-family: var(--body); font-weight: 600; font-size: 16px; text-decoration: none; cursor: pointer; }
+.btn:hover { background: #081828; border-color: #081828; color: #fff; }
 .btn.ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
 .btn.ghost:hover { background: var(--ink); color: #fff; }
 .btn.lamp, .btn.lemon { background: var(--lemon); border-color: var(--lemon); color: var(--ink); }
