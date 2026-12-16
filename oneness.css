@@ -458,3 +458,6 @@ footer .fnote{flex-basis:100%;color:#9AA4B1;margin-top:2px}
 .signup textarea::placeholder{color:#9AA4B1}
 .signup label.opt{text-transform:none;letter-spacing:0}
 .signup label.opt span{font-weight:400;color:#D9D3C3}
+
+/* navy stat boxes on the gunmetal band, so boxes contrast with the background */
+.gunmetal .stat{background:var(--teal)}
