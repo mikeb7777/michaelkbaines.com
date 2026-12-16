@@ -437,3 +437,15 @@ section.paper .card{background:var(--lemon-soft);border-color:#E5DCC4}
 .narrative[open] .acc-chev{transform:rotate(180deg)}
 .narrative>summary:focus-visible{box-shadow:0 0 0 3px var(--lemon);border-radius:10px}
 .narrative>.opening{margin-top:20px}
+
+/* steel mid-tone band (#546272) to break up the navy/white rhythm */
+.steel{background:#546272;color:#E9EFF3}
+.steel h2{color:#fff}
+.steel .en{color:#CAD5DD}
+.steel .card{background:#FFFDF8;border-color:rgba(255,255,255,.35);color:var(--ink)}
+.steel .card p{color:var(--ink)}
+.steel .card .en{color:var(--soft)}
+
+/* footer legal line */
+footer .flegal a{color:#fff;text-decoration:underline;text-underline-offset:2px}
+footer .fnote{flex-basis:100%;color:#9AA4B1;margin-top:2px}

@@ -125,6 +125,9 @@ footer.foot { background: var(--navy-2); color: rgba(255,255,255,.72); padding: 
 .foot nav a { display: block; color: #fff; text-decoration: none; padding: 5px 0; }
 .foot nav a:hover { color: var(--lemon); }
 .fbase { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-top: 44px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.14); font-size: 14px; }
+.fbase .flegal a { color: #fff; text-decoration: underline; text-underline-offset: 2px; }
+.fbase .flegal a:hover { color: var(--lemon); }
+.fbase .fnote { flex-basis: 100%; opacity: .62; margin-top: 8px; }
 
 /* book pages */
 .bookhero .wrap { grid-template-columns: 1.3fr .7fr; }
