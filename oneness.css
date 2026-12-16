@@ -352,7 +352,7 @@ section[id]{scroll-margin-top:68px}
 /* revision 3: no white-on-white. Light sections are paper; every box on them is cream. People sits on navy. */
 section.paper .opening,section.paper .author blockquote{background:var(--cream)}
 section.paper + section.paper{border-top:1px solid var(--line)}
-.people-band .person{background:rgba(255,255,255,.07);border-color:rgba(201,184,142,.35)}
+.people-band .person{background:#37454E;border-color:rgba(201,184,142,.35)}
 .people-band .person b{color:var(--lemon)}
 .people-band .person span{color:#C9C2B0}
 .people-band .person p{color:#F4F0E6}
@@ -461,3 +461,22 @@ footer .fnote{flex-basis:100%;color:#9AA4B1;margin-top:2px}
 
 /* navy stat boxes on the gunmetal band, so boxes contrast with the background */
 .gunmetal .stat{background:var(--teal)}
+
+/* shared .foot footer (copied from the other pages) */
+footer.foot{background:#062834;color:rgba(255,255,255,.72);padding-block:56px 30px;font-size:15.5px}
+footer.foot .wrap{display:block}
+.foot .fgrid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:32px}
+.foot .fname{font-family:var(--display);font-weight:600;font-size:20px;color:#fff;text-decoration:none}
+.foot .fbrand p{margin-top:10px;max-width:24em;color:rgba(255,255,255,.72)}
+.foot .ftag{font-family:var(--en);font-style:italic;color:var(--lemon)}
+.foot h4{font-family:var(--display);font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--lemon);margin:0 0 12px}
+.foot nav a{display:block;color:#fff;text-decoration:none;padding:5px 0}
+.foot nav a:hover{color:var(--lemon)}
+.foot .fbase{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:44px;padding-top:18px;border-top:1px solid rgba(255,255,255,.14);font-size:14px;color:rgba(255,255,255,.72)}
+@media (max-width:760px){.foot .fgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:460px){.foot .fgrid{grid-template-columns:1fr}}
+
+/* back-to-top button */
+.totop{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:40;width:46px;height:46px;border-radius:50%;border:1px solid rgba(201,184,142,.5);background:var(--teal);color:#fff;font-size:22px;line-height:1;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.3);transition:transform .2s,background .2s}
+.totop:hover{background:var(--teal-2);transform:translateY(-2px)}
+.totop[hidden]{display:none}

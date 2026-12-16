@@ -33,6 +33,23 @@
 .legal .tocrow a { font-size: 14px; }
 .legal .rule { border: 0; border-top: 1px solid rgba(0,0,0,.12); margin: 54px 0; }
 .legal .note { background: rgba(0,0,0,.035); border-radius: 12px; padding: 16px 18px; margin: 0 0 16px; max-width: 72ch; }
+.leghero { background: linear-gradient(160deg,#13263a,#0a1826); color: #fff; position: relative; overflow: hidden; }
+.leghero .wrap { display: grid; grid-template-columns: 1.4fr .6fr; gap: 30px; align-items: center; padding-block: 52px 56px; }
+.leghero .eyebrow { color: var(--lemon); }
+.leghero h1 { font-size: clamp(34px,5vw,52px); margin: 6px 0 16px; color: #fff; }
+.leghero .lh-lead { color: rgba(255,255,255,.82); max-width: 46em; font-size: clamp(16px,2vw,18px); line-height: 1.6; }
+.leghero .lh-lead a { color: var(--lemon); }
+.leghero .lh-art { justify-self: center; }
+.leghero svg { width: 210px; height: 210px; display: block; }
+.lh-ring { transform-origin: 100px 100px; animation: lhpulse 6s ease-in-out infinite; }
+.lh-ring.r2 { animation-delay: -2s; }
+.lh-ring.r3 { animation-delay: -4s; }
+@keyframes lhpulse { 0%,100% { opacity: .22; transform: scale(.88); } 50% { opacity: .68; transform: scale(1.06); } }
+.totop { position: fixed; right: max(18px,env(safe-area-inset-right,0px)); bottom: calc(18px + env(safe-area-inset-bottom,0px)); z-index: 40; width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(201,184,142,.5); background: var(--leaf); color: #fff; font-size: 22px; line-height: 1; cursor: pointer; box-shadow: 0 8px 22px rgba(0,0,0,.3); transition: transform .2s, background .2s; }
+.totop:hover { background: var(--leaf-2); transform: translateY(-2px); }
+.totop[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) { .lh-ring { animation: none; opacity: .5; } }
+@media (max-width: 760px) { .leghero .wrap { grid-template-columns: 1fr; } .leghero .lh-art { display: none; } }
 </style>
 </head>
 <body>
@@ -50,12 +67,26 @@
 </header>
 
 <main>
+<section class="leghero">
+  <div class="wrap">
+    <div class="lh-text">
+      <p class="eyebrow">Legal &amp; privacy</p>
+      <h1>The terms, and how your privacy is handled</h1>
+      <p class="lh-lead">This page sets out the terms for using <a href="./">michaelkbaines.com</a> and the books offered here, and how any information you give is handled. The site is operated by Michael K. Baines through the <a href="https://eequalsicsquared.com">Ic&sup2; Research Institute</a>. In plain terms: the writing here is for general information and is not professional advice, the site sets no cookies and runs no tracking, and your information is never sold or shared. The detail is below.</p>
+    </div>
+    <div class="lh-art">
+      <svg viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="#C9B88E" stroke-width="2">
+        <circle class="lh-ring r1" cx="100" cy="100" r="30"/>
+        <circle class="lh-ring r2" cx="100" cy="100" r="56"/>
+        <circle class="lh-ring r3" cx="100" cy="100" r="82"/>
+        <line x1="6" y1="100" x2="194" y2="100" stroke="#C9B88E" stroke-width="2" opacity=".45"/>
+        <circle cx="100" cy="100" r="6" fill="#C9B88E" stroke="none"/>
+      </svg>
+    </div>
+  </div>
+</section>
 <section>
   <div class="wrap legal">
-    <p class="eyebrow">Legal &amp; privacy</p>
-    <h1 style="font-size:clamp(34px,5vw,52px);margin-bottom:14px">The terms, and how your privacy is handled</h1>
-    <p class="intro lead">This page sets out the terms for using <a href="./">michaelkbaines.com</a> and the books offered here, and how any information you give is handled. The site is operated by Michael K. Baines through the <a href="https://eequalsicsquared.com">Ic&sup2; Research Institute</a>. In plain terms: the writing here is for general information and is not professional advice, the site sets no cookies and runs no tracking, and your information is never sold or shared. The detail is below.</p>
-
     <div class="tocrow">
       <a href="#terms">Terms of use</a> &middot;
       <a href="#advice">No professional advice</a> &middot;
@@ -165,8 +196,10 @@
         <a href="mailto:mkb.info@proton.me">mkb.info@proton.me</a>
       </nav>
     </div>
-    <div class="fbase"><span>&copy; 2026 Ic&sup2; Research Institute. All rights reserved.</span><span class="flegal"><a href="legal.html#legal">Legal</a> &middot; <a href="legal.html#privacy">Privacy Policy</a> &middot; <a href="legal.html#terms">Terms &amp; Conditions</a> &middot; <a href="legal.html#unsubscribe">Unsubscribe</a></span><span class="fnote">No cookies, no tracking.</span></div>
+    <div class="fbase"><span>&copy; 2026 Michael K. Baines. All rights reserved.</span><span class="flegal"><a href="legal.html#legal">Legal</a> &middot; <a href="legal.html#privacy">Privacy Policy</a> &middot; <a href="legal.html#terms">Terms &amp; Conditions</a> &middot; <a href="legal.html#unsubscribe">Unsubscribe</a></span><span class="fnote">No cookies, no tracking.</span></div>
   </div>
 </footer>
+<button class="totop" type="button" aria-label="Back to top" hidden>&uarr;</button>
+<script>(function(){var b=document.querySelector('.totop');if(!b)return;var t=function(){b.hidden=window.scrollY<=500};window.addEventListener('scroll',t,{passive:true});t();b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})})})();</script>
 </body>
 </html>
