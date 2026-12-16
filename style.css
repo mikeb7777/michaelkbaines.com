@@ -9,7 +9,8 @@
   /* older names used across the book pages */
   --mist: var(--cream); --sheet: var(--paper); --slate: var(--soft); --rule: var(--line);
   --leaf: var(--teal); --leaf-2: var(--teal-2); --berry: var(--red);
-  --v-strong: #0E5E6F; --v-holds: #3E8A8F; --v-test: #A77B00; --v-none: #6B7684; --v-push: #C8312B;
+  --gunmetal: #37454E;
+  --v-strong: #1C7F3E; --v-holds: #7DBE4F; --v-test: #E9B000; --v-none: var(--gunmetal); --v-push: #C62D2D;
   --head: 'Prompt', system-ui, sans-serif;
   --body: 'Sarabun', system-ui, sans-serif;
   --serif: 'Lora', Georgia, serif;
@@ -95,8 +96,8 @@ section.alt { background: var(--sheet); }
 .vcard { background: var(--sheet); border: 1px solid var(--rule); border-radius: 16px; padding: 22px; }
 .vcard .claim { font-family: var(--head); font-weight: 600; font-size: 21px; line-height: 1.15; margin: 8px 0 6px; }
 .vcard p { color: var(--slate); font-size: 16px; }
-.verdict { display: inline-flex; align-items: center; font-size: 12px; font-weight: 700; letter-spacing: .055em; text-transform: uppercase; color: #fff; background: var(--vc, var(--v-none)); padding: 5px 12px; border-radius: 999px; }
-.v-strong { --vc: var(--v-strong); } .v-holds { --vc: var(--v-holds); } .v-test { --vc: var(--v-test); } .v-none { --vc: var(--v-none); } .v-push { --vc: var(--v-push); }
+.verdict { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--vtext, #fff); opacity: .92; }
+.v-strong { --vc: var(--v-strong); --vtext: #fff; } .v-holds { --vc: var(--v-holds); --vtext: #15222F; } .v-test { --vc: var(--v-test); --vtext: #15222F; } .v-none { --vc: var(--v-none); --vtext: #fff; } .v-push { --vc: var(--v-push); --vtext: #fff; }
 
 /* about */
 .story .wrap { display: grid; grid-template-columns: .8fr 1.2fr; gap: 56px; align-items: start; }
@@ -146,26 +147,20 @@ section.alt .parts li { background: #fff; }
 .scale::-webkit-scrollbar { display: none; }
 .chip { flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 8px 14px; border-radius: 999px; border: 1.5px solid var(--rule); background: var(--sheet); color: var(--ink); font: inherit; font-weight: 600; font-size: 15px; cursor: pointer; }
 .chip .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--vc, var(--ink)); }
-.chip[aria-pressed="true"] { background: var(--vc, var(--ink)); border-color: var(--vc, var(--ink)); color: #fff; }
-.chip[aria-pressed="true"] .dot { background: #fff; }
+.chip[aria-pressed="true"] { background: var(--vc, var(--ink)); border-color: var(--vc, var(--ink)); color: var(--vtext, #fff); }
+.chip[aria-pressed="true"] .dot { background: var(--vtext, #fff); }
 .claims { display: grid; gap: 12px; margin-top: 16px; }
-.claimrow { background: #fff; border: 1px solid var(--rule); border-left: 6px solid var(--vc); border-radius: 14px; box-shadow: 0 6px 18px rgba(14,40,52,.07); }
-.claimrow.v-strong { background: #D3E6E3; border-color: #BAD3CF; }
-.claimrow.v-holds  { background: #DBEAE7; border-color: #C3DAD6; }
-.claimrow.v-test   { background: #F6E7C2; border-color: #E6D29E; }
-.claimrow.v-none   { background: #E3E7E9; border-color: #CFD5D8; }
-.claimrow.v-push   { background: #F7DAD3; border-color: #EBC0B7; }
-.claimrow .cs { color: #45535c; }
-.claimrow > button { width: 100%; display: grid; grid-template-columns: 1fr auto; gap: 14px; align-items: center; padding: 18px 20px; background: none; border: 0; text-align: left; font: inherit; color: var(--ink); cursor: pointer; }
-.claimrow .ct { font-family: var(--head); font-weight: 600; font-size: 21px; line-height: 1.15; }
-.claimrow .cs { color: var(--slate); font-size: 16px; margin-top: 4px; }
-.claimrow .detail { display: none; padding: 0 20px 20px; }
+.claimrow { background: #fff; border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; box-shadow: 0 8px 22px rgba(14,40,52,.09); }
+.claimrow > button { width: 100%; display: grid; grid-template-columns: 1fr auto; gap: 14px; align-items: center; padding: 18px 22px; background: var(--vc, var(--ink)); color: var(--vtext, #fff); border: 0; text-align: left; font: inherit; cursor: pointer; }
+.claimrow .ct { font-family: var(--head); font-weight: 700; font-size: 21px; line-height: 1.15; color: var(--vtext, #fff); }
+.claimrow .cs { color: var(--vtext, #fff); opacity: .85; font-size: 16px; margin-top: 4px; }
+.claimrow .detail { display: none; padding: 18px 22px 22px; background: #fff; }
 .claimrow.open .detail { display: block; }
 .detail .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 .detail h4 { font-family: var(--body); font-size: 15px; font-weight: 700; color: var(--leaf); margin-bottom: 6px; }
 .detail p { font-size: 16px; }
 .detail .src { margin-top: 14px; font-size: 14px; color: var(--slate); }
-.chev { font-size: 20px; color: var(--slate); transition: transform .2s; }
+.chev { font-size: 20px; color: var(--vtext, var(--slate)); transition: transform .2s; }
 .claimrow.open .chev { transform: rotate(180deg); }
 
 /* press */

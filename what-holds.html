@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:ital,wght@0,400;0,600;0,700;1,400&family=Lora:ital,wght@0,500;1,400;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261215f">
+<link rel="stylesheet" href="style.css?v=20261216a">
 </head>
 <body>
 <header class="top">
@@ -44,11 +44,11 @@
     <div class="tell"><strong>The tell.</strong> The fringe version of a claim has a before and an after, and nothing in between: no practice, no time, no cost. Real change has a middle. Alignment is trained.</div>
     <div class="scale" role="group" aria-label="Show claims by verdict">
       <button class="chip" type="button" data-v="all" aria-pressed="true">All</button>
-      <button class="chip v-strong" type="button" data-v="v-strong" aria-pressed="false"><span class="dot v-strong"></span>Holds strongly</button>
-      <button class="chip v-holds" type="button" data-v="v-holds" aria-pressed="false"><span class="dot v-holds"></span>Holds</button>
+      <button class="chip v-strong" type="button" data-v="v-strong" aria-pressed="false"><span class="dot v-strong"></span>Strongly supported</button>
+      <button class="chip v-holds" type="button" data-v="v-holds" aria-pressed="false"><span class="dot v-holds"></span>Supported</button>
       <button class="chip v-test" type="button" data-v="v-test" aria-pressed="false"><span class="dot v-test"></span>Worth testing</button>
       <button class="chip v-none" type="button" data-v="v-none" aria-pressed="false"><span class="dot v-none"></span>No evidence</button>
-      <button class="chip v-push" type="button" data-v="v-push" aria-pressed="false"><span class="dot v-push"></span>Doesn&rsquo;t hold</button>
+      <button class="chip v-push" type="button" data-v="v-push" aria-pressed="false"><span class="dot v-push"></span>Not supported</button>
     </div>
     <div class="claims" id="claims"></div>
     <p class="also" style="margin-top:30px">From the work in progress on <a href="rediscovering-oneness.html"><em>Rediscovering Oneness</em></a>. Still to be checked: gratitude practices, heart-rate-variability biofeedback, sound healing and &ldquo;528 Hz&rdquo;, Reiki and energy healing, and cold exposure. <a href="./#newsletter">Subscribers</a> hear when new entries are added.</p>
@@ -98,7 +98,7 @@
 
 <script>
 (function () {
-  var V = { 'v-strong': 'Holds strongly', 'v-holds': 'Holds', 'v-test': 'Worth testing', 'v-none': 'No evidence for the act', 'v-push': 'Doesn’t hold' };
+  var V = { 'v-strong': 'Strongly supported', 'v-holds': 'Supported', 'v-test': 'Worth testing', 'v-none': 'No evidence', 'v-push': 'Not supported' };
   var C = [
     { v: 'v-strong', t: 'Connection heals', s: 'Relationships protect health and life itself.',
       e: 'Social connection affects mortality on a scale comparable to smoking (Holt-Lunstad and colleagues). The World Health Organization links loneliness to about 871,000 deaths a year.',
