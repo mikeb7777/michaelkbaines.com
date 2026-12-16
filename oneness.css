@@ -327,10 +327,10 @@ section.paper .card,section.paper .person,section.paper .bk,section.paper .note,
 .stat b{font-size:28px}
 .stat span{color:#E6E0D2}
 .faq{display:grid;gap:12px;margin-top:24px;max-width:52em}
-.faq details{border:1px solid var(--line);border-radius:16px;padding:0;box-shadow:var(--shadow)}
-.faq summary{cursor:pointer;list-style:none;padding:16px 50px 16px 20px;font:600 18px/1.35 var(--display);color:var(--teal);position:relative}
+.faq details{border:1px solid var(--line);border-radius:16px;padding:0;box-shadow:var(--shadow);overflow:hidden}
+.faq summary{cursor:pointer;list-style:none;padding:16px 50px 16px 20px;font:600 18px/1.35 var(--display);color:#fff;background:var(--teal);position:relative}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";position:absolute;right:20px;top:50%;transform:translateY(-50%);font:600 24px var(--display);color:var(--coral-ink)}
+.faq summary::after{content:"+";position:absolute;right:20px;top:50%;transform:translateY(-50%);font:600 24px var(--display);color:#fff}
 .faq details[open] summary::after{content:"\2013"}
 .faq details p{margin:0;padding:0 20px 18px;font-size:16.5px}
 .author{display:grid;grid-template-columns:200px 1fr;gap:32px;align-items:start;margin-top:24px}
@@ -427,15 +427,15 @@ section.paper .card{background:var(--lemon-soft);border-color:#E5DCC4}
 
 /* collapsible narrative sections (water / time / blue eyes) */
 .narrative{margin:0}
-.narrative>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:2px 0;outline:none}
+.narrative>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 22px;background:var(--teal);border-radius:14px;outline:none}
 .narrative>summary::-webkit-details-marker{display:none}
 .narrative>summary::marker{content:""}
 .narrative>summary .nh{min-width:0}
-.narrative>summary .nh h2{margin:0}
-.narrative>summary .nh .en{margin:4px 0 0}
-.narrative .acc-chev{flex:none;font-size:26px;line-height:1;color:var(--coral);transition:transform .25s ease}
+.narrative>summary .nh h2{margin:0;color:#fff}
+.narrative>summary .nh .en{margin:4px 0 0;color:#D9D3C3}
+.narrative .acc-chev{flex:none;font-size:26px;line-height:1;color:#fff;transition:transform .25s ease}
 .narrative[open] .acc-chev{transform:rotate(180deg)}
-.narrative>summary:focus-visible{box-shadow:0 0 0 3px var(--lemon);border-radius:10px}
+.narrative>summary:focus-visible{box-shadow:0 0 0 3px var(--lemon)}
 .narrative>.opening{margin-top:20px}
 
 /* steel mid-tone band (#546272) to break up the navy/white rhythm */
