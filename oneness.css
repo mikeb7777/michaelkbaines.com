@@ -480,3 +480,7 @@ footer.foot .wrap{display:block}
 .totop{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:40;width:46px;height:46px;border-radius:50%;border:1px solid rgba(201,184,142,.5);background:var(--teal);color:#fff;font-size:22px;line-height:1;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.3);transition:transform .2s,background .2s}
 .totop:hover{background:var(--teal-2);transform:translateY(-2px)}
 .totop[hidden]{display:none}
+
+/* prevent narrow-screen overflow from the message box and grid children */
+.signup .wrap > * { min-width: 0; }
+.signup textarea, .signup input { max-width: 100%; min-width: 0; box-sizing: border-box; }
