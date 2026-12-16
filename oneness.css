@@ -452,3 +452,9 @@ footer .fnote{flex-basis:100%;color:#9AA4B1;margin-top:2px}
 
 /* gunmetal background modifier for pull-quote bands */
 .gunmetal{background:#37454E}
+
+/* reader-letters message box */
+.signup textarea{width:100%;min-height:120px;border-radius:18px;border:2px solid rgba(255,255,255,.35);background:rgba(255,255,255,.06);color:#fff;font:16px var(--body);padding:12px 16px;resize:vertical;margin-bottom:14px}
+.signup textarea::placeholder{color:#9AA4B1}
+.signup label.opt{text-transform:none;letter-spacing:0}
+.signup label.opt span{font-weight:400;color:#D9D3C3}

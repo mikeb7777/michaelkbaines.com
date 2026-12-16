@@ -321,3 +321,8 @@ body.home { background: var(--cream); }
 .freefinal b { color: var(--ink); }
 .bk.now .pricetag { margin-top: 16px; }
 .bk.now .pricetag .now { font-size: 26px; }
+
+/* reader-letters message box */
+.form textarea { width: 100%; min-height: 120px; padding: 12px 16px; border-radius: 14px; border: 1.5px solid var(--rule); font: inherit; color: var(--ink); background: #fff; resize: vertical; margin-bottom: 14px; }
+.form textarea:focus { border-color: var(--leaf); outline: none; }
+.form label.opt span { font-weight: 400; color: var(--slate); }

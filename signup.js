@@ -1,18 +1,32 @@
-/* Newsletter sign-up (Buttondown). Set BUTTONDOWN_USER to the account's username once it exists;
-   until then the form explains that the list is opening soon. Buttondown adds no tracking. */
+/* Reader letters. The form has no server: on submit it opens the reader's mail
+   client addressed to the author, pre-filled with their note, and shows a short
+   thank-you. No list, no tracking. */
 (function () {
-  var BUTTONDOWN_USER = '';  // 'mkbaines' once Buttondown approves the account
+  var TO = 'mkb.info@proton.me';
   document.querySelectorAll('form.bd').forEach(function (f) {
     var msg = f.querySelector('.msg');
-    if (BUTTONDOWN_USER) {
-      f.action = 'https://buttondown.com/api/emails/embed-subscribe/' + BUTTONDOWN_USER;
-      f.method = 'post';
-      f.target = '_blank';
-      return;
-    }
     f.addEventListener('submit', function (e) {
       e.preventDefault();
-      msg.textContent = 'The list opens very soon. Until then, write to mkb.info@proton.me and you will be added the day it opens.';
+      var noteEl = f.querySelector('[name=note]');
+      var emailEl = f.querySelector('[name=email]');
+      var note = noteEl ? noteEl.value.trim() : '';
+      var email = emailEl ? emailEl.value.trim() : '';
+      if (!note) {
+        if (msg) msg.textContent = 'Add a line or two first, then send it over.';
+        if (noteEl) noteEl.focus();
+        return;
+      }
+      var body = note + (email ? '\n\nReply to: ' + email : '');
+      var href = 'mailto:' + TO + '?subject=' +
+        encodeURIComponent('A note from a reader') +
+        '&body=' + encodeURIComponent(body);
+      try { window.location.href = href; } catch (err) {}
+      if (msg) {
+        msg.textContent = 'Thank you. Your note is on its way to me at ' + TO +
+          '. I read every one, and I post the messages others will find helpful.';
+      }
+      if (noteEl) noteEl.value = '';
+      if (emailEl) emailEl.value = '';
     });
   });
 })();
