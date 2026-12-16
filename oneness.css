@@ -449,3 +449,6 @@ section.paper .card{background:var(--lemon-soft);border-color:#E5DCC4}
 /* footer legal line */
 footer .flegal a{color:#fff;text-decoration:underline;text-underline-offset:2px}
 footer .fnote{flex-basis:100%;color:#9AA4B1;margin-top:2px}
+
+/* gunmetal background modifier for pull-quote bands */
+.gunmetal{background:#37454E}
