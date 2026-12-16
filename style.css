@@ -267,7 +267,8 @@ body.home { background: var(--cream); }
 .txt h3 { font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 19px; color: var(--teal); margin: 10px 0 12px; }
 .txt p { color: var(--soft); max-width: 34em; }
 .txt .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 18px; }
-.txt .tag { background: var(--paper); border: 1px solid var(--line); }
+.txt .tag { background: #0E2338; border: 1px solid #0E2338; color: #fff; }
+.txt .tag.red { background: #F2C230; border-color: #F2C230; color: #111; }
 .txt .more { font-weight: 700; color: var(--navy); }
 .txt .more:hover { color: var(--red); }
 .books .also { border-top: 2px solid var(--navy); padding-top: 22px; margin-top: 0; }
