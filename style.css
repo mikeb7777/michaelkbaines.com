@@ -209,6 +209,8 @@ body.home { background: var(--cream); }
 .space { position: relative; min-height: 100vh; min-height: 100svh; background: #000; color: #fff; display: flex; align-items: center; overflow: hidden; isolation: isolate; }
 .space canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: -1; opacity: 0; transition: opacity 1.2s ease; }
 .space.live canvas { opacity: 1; }
+/* earth scrim: keeps the menu readable where it crosses the planet */
+.space::after { content: ""; position: absolute; inset: 0 0 auto; height: 170px; background: linear-gradient(180deg, rgba(0,4,12,.78), rgba(0,4,12,.52) 45%, transparent); z-index: -1; pointer-events: none; }
 .space.static { background: #000 url(assets/earth/poster.jpg) 72% 50% / cover no-repeat; }
 .space .wrap { width: 100%; padding-top: 90px; padding-bottom: 90px; }
 .hero-copy { max-width: 540px; }
