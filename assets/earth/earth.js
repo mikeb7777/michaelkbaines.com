@@ -31,7 +31,7 @@
     "#version 300 es",
     "precision highp float;",
     "uniform sampler2D uDay,uNight,uCloud,uSurf;",
-    "uniform vec2 uRes;uniform vec3 uGeo;uniform float uSpin,uCloudSpin,uIntro,uTime,uDpr;uniform vec2 uTilt;",
+    "uniform vec2 uRes;uniform vec3 uGeo;uniform float uSpin,uCloudSpin,uIntro,uTime,uDpr;uniform vec2 uTilt;uniform vec4 uBolt[3];",
     "out vec4 o;",
     "const float PI=3.14159265;",
     "const float HR=.0042,HM=.0018,RT=1.032,RC=1.004;",
@@ -88,7 +88,7 @@
     "void main(){",
     "  vec2 f=gl_FragCoord.xy,p=(f-uGeo.xy)/uGeo.z;",
     "  float r2=dot(p,p),r=sqrt(r2),I=smoothstep(0.,1.,uIntro),px1=1./uGeo.z;",
-    "  float sa=mix(2.95,1.13,I);",
+    "  float sa=mix(2.95,1.27,I);",
     "  vec3 L=normalize(vec3(-sin(sa),.30,cos(sa)));",
     "  vec3 col=sky(f)*smoothstep(.0,.6,uIntro);",
     "  mat3 T0=rx(uTilt.y)*rz(-.41+uTilt.x),M=ry(uSpin)*T0,Mc=ry(uSpin+uCloudSpin)*T0;",
@@ -144,6 +144,10 @@
     "    float self=exp(-max(s1-a*.55,0.)*1.0-max(s2-a*.5,0.)*.75);",
     "    vec3 st=sunT(cn*RC,L);float mu=max(d,0.);",
     "    vec3 cc=(mu*.88+.05*smoothstep(0.,.1,d))*st*self*SUN*.80+vec3(.10,.17,.32)*smoothstep(-.12,.3,d)*.26+vec3(.34,.15,.07)*exp(-pow((d-.02)/.075,2.))*.11+vec3(.0022,.0034,.0062);",
+    "    /* lightning, night side only: the cloud itself lights up from within, brightest where it is thick */",
+    "    float fl=0.;",
+    "    for(int i=0;i<3;i++){vec3 q=cw-uBolt[i].xyz;float e2=dot(q,q);fl+=uBolt[i].w*(exp(-e2/.00016)*1.5+exp(-e2/.0011)*.42+exp(-e2/.0060)*.05);}",
+    "    cc+=vec3(.46,.62,1.)*fl*(.14+.95*c0*c0)*(1.-smoothstep(-.12,.02,d));",
     "    float al=a*mix(.80,.97,a);",
     "    al=1.-pow(1.-al,1./max(cn.z,.32));",
     "    g=mix(g,cc,al*smoothstep(RC,RC-1.6*px1,r));",
@@ -177,7 +181,7 @@
   var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   var loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-  var U = {}; ['uDay', 'uNight', 'uCloud', 'uSurf', 'uRes', 'uGeo', 'uSpin', 'uCloudSpin', 'uIntro', 'uTime', 'uDpr', 'uTilt'].forEach(function (k) { U[k] = gl.getUniformLocation(pr, k); });
+  var U = {}; ['uDay', 'uNight', 'uCloud', 'uSurf', 'uRes', 'uGeo', 'uSpin', 'uCloudSpin', 'uIntro', 'uTime', 'uDpr', 'uTilt', 'uBolt'].forEach(function (k) { U[k] = gl.getUniformLocation(pr, k); });
 
   var aniso = gl.getExtension('EXT_texture_filter_anisotropic');
   function load(unit, name, src) {
@@ -193,6 +197,7 @@
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
         if (aniso) gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, 8);
+        if (name === 'uCloud') readClouds(im);
         gl.uniform1i(U[name], unit); ok();
       };
       im.onerror = bad; im.src = base + src;
@@ -234,9 +239,71 @@
     gl.uniform1f(U.uTime, still ? 0 : t);
     gl.uniform1f(U.uDpr, dpr);
     gl.uniform2f(U.uTilt, cx * 0.06, cy * 0.05);
+    lightning(t, g);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     if (!ready) { ready = true; host.classList.add('live'); }
     if (run && !still) requestAnimationFrame(frame);
+  }
+  /* lightning: a few storms at a time, placed only where there is thick cloud on the visible night side.
+     Each flash has at most two pulses, and flashes are kept apart, so nothing strobes. */
+  var SA = 1.27, SL = Math.hypot(1, 0.30), SUN = [-Math.sin(SA) / SL, 0.30 / SL, Math.cos(SA) / SL];
+  var cmap = null, storms = [{}, {}, {}], bolts = new Float32Array(12), lastFlash = -9;
+  function readClouds(im) {
+    try {
+      var c = document.createElement('canvas'); c.width = 512; c.height = 256;
+      var x = c.getContext('2d'); x.drawImage(im, 0, 0, 512, 256); cmap = x.getImageData(0, 0, 512, 256).data;
+    } catch (e) { cmap = null; }
+  }
+  function toCloud(n, a) {
+    var c = Math.cos(-0.41), s = Math.sin(-0.41), x = c * n[0] - s * n[1], y = s * n[0] + c * n[1], ca = Math.cos(a), sa = Math.sin(a);
+    return [ca * x + sa * n[2], y, -sa * x + ca * n[2]];
+  }
+  function toScreen(w, a) {
+    var ca = Math.cos(a), sa = Math.sin(a), x = ca * w[0] - sa * w[2], z = sa * w[0] + ca * w[2], c = Math.cos(-0.41), s = Math.sin(-0.41);
+    return [c * x + s * w[1], -s * x + c * w[1], z];
+  }
+  function sunOn(n) { return n[0] * SUN[0] + n[1] * SUN[1] + n[2] * SUN[2]; }
+  function place(st, t, a, g) {
+    var best = 0, i;
+    for (i = 0; i < 60; i++) {
+      var px = Math.random() * 2 - 1, py = Math.random() * 2 - 1, r2 = px * px + py * py;
+      if (r2 > 0.90) continue;
+      var sx = g[0] + px * g[2], sy = g[1] - py * g[2];
+      if (sx < W * 0.02 || sx > W * 0.98 || sy < H * 0.10 || sy > H * 0.96) continue;
+      var n = [px, py, Math.sqrt(1 - r2)], d = sunOn(n);
+      if (d > -0.13) continue;
+      var w = toCloud(n, a), u = Math.floor((Math.atan2(w[0], w[2]) / (2 * Math.PI) + 0.5) * 512) & 511,
+          v = Math.min(255, Math.floor((0.5 - Math.asin(w[1]) / Math.PI) * 256)), q = cmap[(v * 512 + u) * 4] / 255;
+      if (q < 0.2) continue;
+      /* most lightning is in the tropics */
+      q = (0.4 + 0.6 * q) * (Math.abs(w[1]) < 0.57 ? 1 : 0.4) * (0.5 + 0.5 * Math.random());
+      if (q > best) { best = q; st.at = w; }
+    }
+    st.ok = best > 0; st.end = t + 9 + Math.random() * 14; st.next = t + 0.6 + Math.random() * 3; st.f = -9;
+  }
+  function pulse(x, k) { return x < 0 ? 0 : (1 - Math.exp(-x / 0.018)) * Math.exp(-x / k); }
+  function lightning(t, g) {
+    if (cmap && !still && t > introDur) {
+      var a = spin0 + t * 0.018 + 0.35 + t * 0.0075;
+      for (var i = 0; i < 3; i++) {
+        var st = storms[i];
+        if (!st.end || t > st.end) place(st, t, a, g);
+        var v = 0;
+        if (st.ok) {
+          if (sunOn(toScreen(st.at, a)) > -0.10) st.end = 0;
+          if (t > st.next && t - lastFlash > 1.15) {
+            st.f = t; lastFlash = t; st.p = 0.45 + Math.random() * 0.75; st.gap = 0.16 + Math.random() * 0.12; st.e = Math.random() < 0.6 ? 0.55 : 0;
+            st.next = t + 1.6 + Math.random() * 5.5;
+            var j = 0.018, m = [st.at[0] + (Math.random() - 0.5) * j, st.at[1] + (Math.random() - 0.5) * j, st.at[2] + (Math.random() - 0.5) * j], l = Math.hypot(m[0], m[1], m[2]);
+            st.b = [m[0] / l, m[1] / l, m[2] / l];
+          }
+          if (st.b) v = st.p * (pulse(t - st.f, 0.11) + st.e * pulse(t - st.f - st.gap, 0.20));
+          if (st.b) { bolts[i * 4] = st.b[0]; bolts[i * 4 + 1] = st.b[1]; bolts[i * 4 + 2] = st.b[2]; }
+        }
+        bolts[i * 4 + 3] = v;
+      }
+    }
+    gl.uniform4fv(U.uBolt, bolts);
   }
   size();
   window.addEventListener('resize', function () { size(); if (still) requestAnimationFrame(frame); });
